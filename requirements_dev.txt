@@ -2,5 +2,5 @@
 # Used by scripts/build_data.py, scripts/compare_site.py and the tests.
 beautifulsoup4>=4.15.0
 lxml>=6.2.1
-pytest>=8.0.0
+pytest>=9.2.0
 python-dateutil>=2.8.0
