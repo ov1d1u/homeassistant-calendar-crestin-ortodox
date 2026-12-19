@@ -5,6 +5,14 @@ All notable changes to the Calendar Ortodox Home Assistant Integration will be d
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.0.1] - 2026-12-19
+
+### Fixed
+- 20 December (Nativity forefeast) no longer gets fish when it falls on a Saturday or Sunday:
+  it is oil and wine, as in the Patriarchate calendar (e.g. 2025, 2026).
+- 1 December (Sf. Anastasia, mama Sf. Ier. Andrei Șaguna) now gets fish on Monday, Tuesday and
+  Thursday, as in the 2026 Patriarchate calendar.
+
 ## [3.0.0] - 2026-11-25
 
 ### Changed

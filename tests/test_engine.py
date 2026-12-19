@@ -91,6 +91,29 @@ def test_st_george_moves_to_bright_monday(calendar):
     assert calendar.day(date(2027, 4, 23)).feast_level == "great"
 
 
+@pytest.mark.parametrize(
+    "day,expected",
+    [
+        # 20 Dec on a weekend: oil and wine, never fish (Patriarchate calendar).
+        (date(2014, 12, 20), "Dezlegare la ulei și vin"),  # Saturday
+        (date(2015, 12, 20), "Dezlegare la ulei și vin"),  # Sunday
+        (date(2020, 12, 20), "Dezlegare la ulei și vin"),  # Sunday
+        (date(2025, 12, 20), "Dezlegare la ulei și vin"),  # Saturday
+        (date(2026, 12, 20), "Dezlegare la ulei și vin"),  # Sunday
+        (date(2026, 12, 19), "Dezlegare la pește"),  # Saturday before: still fish
+        # 20 Dec on a weekday keeps the usual rule.
+        (date(2022, 12, 20), "Dezlegare la ulei și vin"),  # Tuesday
+        (date(2023, 12, 20), "Post"),  # Wednesday
+        # 1 Dec (Sf. Anastasia, mama Sf. Andrei Șaguna): fish on Mon/Tue/Thu only.
+        (date(2026, 12, 1), "Dezlegare la pește"),  # Tuesday
+        (date(2027, 12, 1), "Post"),  # Wednesday
+        (date(2028, 12, 1), "Post"),  # Friday
+    ],
+)
+def test_nativity_fast_exceptions(calendar, day, expected):
+    assert calendar.day(day).fasting == expected
+
+
 def test_fasting_rules(calendar):
     assert calendar.day(date(2026, 4, 10)).fasting == "Post negru"  # Good Friday
     assert (

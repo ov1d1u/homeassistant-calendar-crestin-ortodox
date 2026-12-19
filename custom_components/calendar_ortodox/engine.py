@@ -88,6 +88,9 @@ OFFSET_EASTER = 0
 OFFSET_BRIGHT_MONDAY = 1
 OFFSET_PENTECOST = 49
 OFFSET_ALL_SAINTS = 56
+# First day of the Nativity forefeast: from here on there is no fish.
+NATIVITY_FOREFEAST = (12, 20)
+
 # Days on which feasts never relax the fast.
 STRICT_OFFSETS = {-48, -47, -6, -5, -4, -3, -2, -1}
 # Pentecostarion Sundays have their own eothinon (offset -> eothinon).
@@ -403,7 +406,8 @@ class OrthodoxCalendar:
             return OIL if weekend else POST
         if period == PERIOD_APOSTLES or period == PERIOD_NATIVITY_2:
             if weekend:
-                return FISH
+                # The Nativity forefeast (20 Dec) no longer gets fish, even on a weekend.
+                return OIL if md == NATIVITY_FOREFEAST else FISH
             return OIL if weekday in (1, 3) else POST
         if period in (PERIOD_DORMITION, PERIOD_NATIVITY_1):
             return OIL if weekend else POST

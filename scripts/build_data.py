@@ -43,6 +43,16 @@ SOURCE_YEARS = list(range(2027, 2038))
 # fall on a Sunday in the source years).
 SECONDARY_YEARS = list(range(2021, 2027))
 
+# Fasting exceptions taken from the Patriarchate calendar (the hand-edited years
+# before 2027), which the generated source years get wrong. They replace what the
+# source years give for that date; an empty dict removes the exception.
+MANUAL_FAST: dict[str, dict[str, str]] = {
+    # Sf. Anastasia, mama Sf. Ier. Andrei Șaguna: fish on Mon/Tue/Thu (2026).
+    "12-01": {"wd": "Dezlegare la pește"},
+    # Nativity forefeast: no fish even on a weekend (2014, 2015, 2020, 2025, 2026).
+    "12-20": {},
+}
+
 NAMED_SUNDAYS = {
     "Duminica dinaintea Botezului Domnului": "before_theophany",
     "Duminica după Botezul Domnului": "after_theophany",
@@ -319,9 +329,12 @@ def build(
             and groups["wf"] in (engine.OIL, engine.FISH)
         ):
             groups["wd"] = groups["wf"]
+    relax.update(MANUAL_FAST)
     for key, value in relax.items():
         if value:
             menaion[key]["fast"] = dict(sorted(value.items()))
+        else:
+            menaion[key].pop("fast", None)
 
     # ------------------------------------------------------------------ no weddings
     def wedding_rule(day: date) -> bool:
